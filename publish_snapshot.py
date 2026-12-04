@@ -76,6 +76,12 @@ def money(v) -> str | None:
 def fmt_date(iso: str | None, with_time: bool = False) -> str | None:
     if not iso:
         return None
+    # Date-only values (dueDate, closeDate) are calendar dates, not instants.
+    # Converting them from midnight UTC to ET showed every one a day early.
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})(?:T00:00(?::00(?:\.0+)?)?(?:Z|[+-]00:?00)?)?", iso.strip())
+    if m and not with_time:
+        d = datetime.strptime(m.group(1), "%Y-%m-%d")
+        return d.strftime("%b %-d, %Y")
     try:
         dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
     except ValueError:
