@@ -12,3 +12,6 @@ Replaces the fixed 300 s worker timeout with per-task ETA budgets.
 - Prompts include full shared-state values only for keys the brief names.
 
 deploy.sh backs up the three files, installs, tests import + migration on a copy of hub.db, then restarts the hub from a detached process with a health check and automatic rollback.
+
+## v2 (2026-12-05 ~22:00Z)
+An outside local session (Antigravity/Gemini app, by its changes) rewrote dispatcher.py and config.py at 16:49-16:51 ET, crash-looping the hub ~2 min and dropping persistence, heartbeat and resume. v2 merges its Antigravity (`agy`) worker support into the v1 dispatcher, keeps its claude-code command as it was live (no allowlist; flagged to Louis), passes the ETA budget to agy's --print-timeout, adds HUB_OWNER.md, a sha256 manifest with a startup 'drift' board alert, and makes the hub's code files read-only after a healthy deploy. config.py is left as the outside edit wrote it.
