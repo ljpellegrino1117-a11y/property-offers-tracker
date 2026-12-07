@@ -25,6 +25,7 @@ Sanitization (Louis's display rule + public-page privacy):
 """
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
@@ -177,7 +178,7 @@ def card(p: dict) -> str:
     link = ""
     if p["listingUrl"]:
         link = f"<p class='note'><a href='{esc(p['listingUrl'])}' rel='noopener'>Public listing</a></p>"
-    rank = f" <span class='rank'>#{p['rank']}</span>" if p["rank"] else ""
+    rank = f" <span class='rank'>#{esc(p['rank'])}</span>" if p["rank"] else ""
     return (f"<article class='card'><h3>{esc(p['address'])}{rank}</h3>"
             f"<p class='city'>{esc(p['city'] or '')}</p>{''.join(rows)}{coc_html}"
             f"{''.join(extra)}{link}</article>")
@@ -269,16 +270,21 @@ def push(page: str) -> None:
 
 
 def main() -> None:
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    raw = json.loads(Path(args[0]).read_text())
-    data = raw.get("data", raw)
+    parser = argparse.ArgumentParser(description="Generate the public tracker snapshot.")
+    parser.add_argument("export", type=Path, help="Path to the listproperties JSON export")
+    parser.add_argument("--push", action="store_true", help="Publish the audited snapshot")
+    args = parser.parse_args()
+    raw = json.loads(args.export.read_text())
+    data = raw.get("data", raw) if isinstance(raw, dict) else None
+    if not isinstance(data, dict) or not isinstance(data.get("properties"), list):
+        parser.error("expected a listproperties export with a properties array")
     board = sanitize(data)
     page = render(board)
     audit(page)
     out_path = HERE / "index.html"
     out_path.write_text(page)
     print(f"index.html written ({len(page)} bytes), audit passed")
-    if "--push" in sys.argv:
+    if args.push:
         push(page)
         print("pushed to GitHub")
 
