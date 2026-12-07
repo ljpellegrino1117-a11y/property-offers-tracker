@@ -5,10 +5,26 @@ tracker board: pipeline counts, per-property cards (ask, our offer, unit mix,
 three-way cash-on-cash panel, dates) and the under-contract deadlines board.
 
 This page is a snapshot, regenerated from the live tracker by
-`publish_snapshot.py` (kept in the Muse workspace, not in this repo). The
+`publish_snapshot.py`. The
 generator publishes display fields only — no internal notes, no MLS numbers,
 no agent contact details, no file paths — and fails its audit if any of those
 patterns survive into the HTML.
+
+## Run locally
+
+Open `index.html` in a browser to view the checked-in snapshot offline.
+
+To regenerate it, run the following from the repository root with Python 3.9+
+and an authorized `listproperties` JSON export stored outside the checkout.
+
+```sh
+python3 publish_snapshot.py /path/to/listproperties.json
+```
+
+The command accepts either the data object or its `{"data": ...}` wrapper.
+It audits the rendered HTML and writes the local `index.html`. Open that file
+to preview the result. Publishing is a separate, explicit `--push` option
+for the configured Muse environment.
 
 ## Railway deployment
 
