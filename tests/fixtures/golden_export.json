@@ -1,0 +1,80 @@
+{
+  "data": {
+    "lastRefreshAt": "2026-12-08T18:30:00Z",
+    "properties": [
+      {
+        "address": "100 Example Ave",
+        "city": "Springfield",
+        "status": "offer_out",
+        "rank": 1,
+        "askPrice": 400000,
+        "offerPrice": 320000,
+        "unitsBeds": "2 units — 4 beds / 2 baths",
+        "bestUse": "Whole-home rental",
+        "cocInPlace": "Not on record",
+        "cocMarket": "DSCR 1.25 at $320,000",
+        "cocLuxury": "45.0% modeled at ask",
+        "returnsNote": "Synthetic underwriting note for golden snapshot test.",
+        "rents": "$3,200/mo modeled",
+        "taxes": "$8,500 TY2025",
+        "earnest": "$10,000 refundable",
+        "sellerCredit": "3% seller credit",
+        "terms": "Standard inspection & financing contingency",
+        "expiresAt": "2026-12-10T23:00:00Z",
+        "closeDate": "2026-12-30",
+        "listingUrl": "https://example.invalid/listings/100-example-ave?uniqueListingId=99999",
+        "agentName": "Hidden Agent Name",
+        "agentPhone": "555-010-9999",
+        "offerCeiling": 350000,
+        "listingNote": "Internal private note must not appear"
+      },
+      {
+        "address": "200 Sample St",
+        "city": "Shelbyville",
+        "status": "under_contract",
+        "rank": 2,
+        "askPrice": 275000,
+        "offerPrice": 260000,
+        "unitsBeds": "Single-family — 3 beds / 2 baths",
+        "bestUse": "Long-term rental",
+        "closeDate": "2026-12-22T00:00:00Z",
+        "terms": "21-day close",
+        "listingUrl": "https://example.invalid/listings/200-sample-st"
+      },
+      {
+        "address": "300 Demo Rd",
+        "city": "Capital City",
+        "status": "passed",
+        "askPrice": 510000,
+        "offerPrice": null,
+        "unitsBeds": "Single-family — 5 beds / 3 baths",
+        "expiresAt": "2026-11-15T22:00:00Z"
+      }
+    ],
+    "deadlines": [
+      {
+        "propertyLabel": "200 Sample St, Shelbyville",
+        "title": "Closing",
+        "dueDate": "2026-12-22",
+        "status": "open",
+        "workstream": "Closing",
+        "detail": "Private detail stripped",
+        "owner": "Private owner stripped"
+      },
+      {
+        "propertyLabel": "200 Sample St, Shelbyville",
+        "title": "Inspection objection",
+        "dueDate": "2026-12-12T00:00:00Z",
+        "status": "gap",
+        "workstream": "Inspection"
+      },
+      {
+        "propertyLabel": "200 Sample St, Shelbyville",
+        "title": "Earnest money delivered",
+        "dueDate": "2026-12-09",
+        "status": "done",
+        "workstream": "Escrow"
+      }
+    ]
+  }
+}
