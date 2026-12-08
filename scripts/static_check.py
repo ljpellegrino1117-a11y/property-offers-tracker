@@ -25,7 +25,7 @@ TEXT_FILENAMES = {"Dockerfile", "Caddyfile", ".dockerignore", ".gitignore"}
 DISALLOWED_CALLS = {"__import__", "eval", "exec"}
 
 # Constructed cleanly so this module never triggers secret scanners on itself.
-SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+HYGIENE_RULES: list[tuple[str, re.Pattern[str]]] = [
     ("private key block", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")),
     ("GitHub classic token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
     ("GitHub fine-grained token", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
@@ -173,7 +173,7 @@ def check_public_hygiene(text: str, rel_path: str) -> list[str]:
         # Allow static_check.py's own regex definitions.
         if rel_path == "scripts/static_check.py" and "re.compile(" in line:
             continue
-        for label, rx in SECRET_PATTERNS:
+        for label, rx in HYGIENE_RULES:
             if rx.search(line):
                 errors.append(f"{rel_path}:{lineno}: public-repo hygiene violation ({label})")
         if not rel_path.endswith(".html") and rel_path != "publish_snapshot.py":
