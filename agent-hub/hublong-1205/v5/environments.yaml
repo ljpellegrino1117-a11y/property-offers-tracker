@@ -1,0 +1,42 @@
+# HUBSPAWN1209: Versioned environment allowlist for LL Hub session spawning (v5).
+# Changes require a staged deploy via deploy.sh (file is hash-verified and chmod a-w on host).
+# SECURITY: Never put credential values here. List secret NAMES only in env_secret_names;
+# values are resolved at spawn time from ~/.config/agent-mcp-hub/secrets or macOS Keychain.
+
+environments:
+  ops-dashboard:
+    agent: codex
+    repo: https://github.com/luxury-lodging/ops.git
+    branch: main
+    workdir: ~/code/ops
+    env_secret_names: []
+    read_only: false
+    use_worktree: true
+    tool_allowlist:
+      sandbox: workspace-write
+    max_minutes: 90
+
+  ll-direct:
+    agent: codex
+    repo: https://github.com/ljpellegrino1117-a11y/ll-direct.git
+    branch: main
+    workdir: ~/code/ll-direct
+    env_secret_names: []
+    read_only: false
+    use_worktree: true
+    tool_allowlist:
+      sandbox: workspace-write
+    max_minutes: 90
+
+  docs-review:
+    agent: agy
+    repo: https://github.com/luxury-lodging/ops.git
+    branch: main
+    workdir: ~/code/ops
+    env_secret_names: []
+    read_only: true
+    use_worktree: false
+    tool_allowlist:
+      mode: plan
+      sandbox: true
+    max_minutes: 30
