@@ -10,6 +10,11 @@ generator publishes display fields only — no internal notes, no MLS numbers,
 no agent contact details, no file paths — and fails its audit if any of those
 patterns survive into the HTML.
 
+## Public snapshot URLs
+
+- GitHub Pages: `https://luxury-lodging.github.io/property-offers-tracker/`
+- Railway: `https://property-offers-tracker-production.up.railway.app/`
+
 ## Run locally
 
 Open `index.html` in a browser to view the checked-in snapshot offline.
