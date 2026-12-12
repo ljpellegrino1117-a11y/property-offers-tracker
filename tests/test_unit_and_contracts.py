@@ -210,5 +210,12 @@ class RuntimeBoundaryContractTests(unittest.TestCase):
                         ps.validate_board(board)
 
 
+class PublishTargetTests(unittest.TestCase):
+    def test_publish_target_uses_org_owner_and_pages_url(self) -> None:
+        self.assertEqual(ps.OWNER, "luxury-lodging")
+        self.assertEqual(ps.REPO, "property-offers-tracker")
+        self.assertEqual(ps.PAGES_URL, "https://luxury-lodging.github.io/property-offers-tracker/")
+
+
 if __name__ == "__main__":
     unittest.main()

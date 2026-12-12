@@ -40,8 +40,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
-OWNER = "ljpellegrino1117-a11y"
+OWNER = "luxury-lodging"
 REPO = "property-offers-tracker"
+PAGES_URL = f"https://{OWNER}.github.io/{REPO}/"
 GH_API = Path.home() / "workspace/custom-connectors/custom.legacy-github/bin/gh-api"
 
 STATUS_ORDER = ["offer_out", "under_contract", "decision_needed", "evaluating", "passed"]
@@ -398,7 +399,7 @@ def main() -> None:
     print(f"index.html written ({len(page)} bytes), audit passed")
     if args.push:
         push(page)
-        print("pushed to GitHub")
+        print(f"pushed to GitHub ({PAGES_URL})")
 
 
 if __name__ == "__main__":
